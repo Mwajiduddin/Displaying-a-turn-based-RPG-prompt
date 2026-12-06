@@ -53,13 +53,22 @@ $characters.ForEach({
 
 
 # Battle Scenario
-Write-Host Hello, $player.Name!
-Write-Host There are ($characters.Count - 1) enemies!
-Write-Host Start round!`n
-$player.Attack($enemy_1)
-$enemy_1.Attack($player)
-$enemy_2.Attack($player)
-$player.Attack($enemy_2)
-Write-Host End round!
+Write-Host "Welcome, $($player.Name)!"
 
+$start = Read-Host "Type START to begin the battle"
+
+if ($start -eq "START") {
+    Write-Host "There are $($characters.Count - 1) enemies!"
+    Write-Host "Start round!`n"
+
+    $player.Attack($enemy_1)
+    $enemy_1.Attack($player)
+    $enemy_2.Attack($player)
+    $player.Attack($enemy_2)
+
+    Write-Host "End round!"
+}
+else {
+    Write-Host "Battle cancelled!"
+}
 ``` 
